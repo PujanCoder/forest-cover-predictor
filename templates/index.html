@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌲 ForestML — Cover Type Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <!-- Feather Icons CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════╗
+     ║  Particle / leaf background  ║
+     ╚══════════════════════════════╝ -->
+<div class="particles" id="particles"></div>
+
+<!-- ╔══════════════════╗
+     ║  SIDEBAR / NAV   ║
+     ╚══════════════════╝ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-icon">🌲</span>
+    <span class="logo-text">ForestML</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#hero"     class="nav-link active"><i data-feather="home"></i><span>Home</span></a>
+    <a href="#features" class="nav-link"><i data-feather="sliders"></i><span>Predict</span></a>
+    <a href="#about"    class="nav-link"><i data-feather="info"></i><span>About</span></a>
+    <a href="#history"  class="nav-link"><i data-feather="clock"></i><span>History</span></a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <button id="darkToggle" title="Toggle Dark Mode">
+      <i data-feather="moon"></i>
+    </button>
+    <span class="sidebar-version">v1.0</span>
+  </div>
+</aside>
+
+<!-- Hamburger (mobile) -->
+<button class="hamburger" id="hamburger" aria-label="Toggle menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ╔══════════════════╗
+     ║  MAIN CONTENT    ║
+     ╚══════════════════╝ -->
+<main class="main-content">
+
+  <!-- ── HERO SECTION ──────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-feather="cpu"></i> Machine Learning · Decision Tree
+      </div>
+      <h1 class="hero-title">Forest Cover<br><span class="gradient-text">Type Predictor</span></h1>
+      <p class="hero-subtitle">
+        Enter environmental measurements to predict which of 7 forest cover types
+        dominates a 30×30 metre patch of the Roosevelt National Forest, Colorado.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><strong>7</strong><span>Cover Types</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>55</strong><span>Features</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>DT</strong><span>Algorithm</span></div>
+      </div>
+      <a href="#features" class="btn-primary">
+        <i data-feather="zap"></i> Start Predicting
+      </a>
+    </div>
+    <div class="hero-tree-art">
+      <div class="tree t1">🌲</div>
+      <div class="tree t2">🌳</div>
+      <div class="tree t3">🌲</div>
+      <div class="tree t4">🌴</div>
+      <div class="tree t5">🌲</div>
+    </div>
+  </section>
+
+  <!-- ── COVER TYPE CARDS ───────────────────────────── -->
+  <section class="cover-types-section" id="about">
+    <div class="section-header">
+      <h2>The 7 Forest Cover Types</h2>
+      <p>Learn what you're predicting before you begin</p>
+    </div>
+    <div class="cover-grid">
+      <div class="cover-card" style="--accent:#1a6b3a">
+        <div class="cover-emoji">🌲</div>
+        <div class="cover-label">Type 1</div>
+        <div class="cover-name">Spruce / Fir</div>
+        <div class="cover-desc">High-elevation boreal forest, cold &amp; moist.</div>
+      </div>
+      <div class="cover-card" style="--accent:#2d8a52">
+        <div class="cover-emoji">🌳</div>
+        <div class="cover-label">Type 2</div>
+        <div class="cover-name">Lodgepole Pine</div>
+        <div class="cover-desc">Post-fire specialist across a wide elevation band.</div>
+      </div>
+      <div class="cover-card" style="--accent:#4aa86b">
+        <div class="cover-emoji">🌴</div>
+        <div class="cover-label">Type 3</div>
+        <div class="cover-name">Ponderosa Pine</div>
+        <div class="cover-desc">Fire-resistant giant of warm, dry lower slopes.</div>
+      </div>
+      <div class="cover-card" style="--accent:#6abf85">
+        <div class="cover-emoji">🍃</div>
+        <div class="cover-label">Type 4</div>
+        <div class="cover-name">Cottonwood/Willow</div>
+        <div class="cover-desc">Riparian species along streams &amp; rivers.</div>
+      </div>
+      <div class="cover-card" style="--accent:#f0a500">
+        <div class="cover-emoji">🍂</div>
+        <div class="cover-label">Type 5</div>
+        <div class="cover-name">Aspen</div>
+        <div class="cover-desc">Clonal deciduous groves, brilliant autumn color.</div>
+      </div>
+      <div class="cover-card" style="--accent:#3a7d44">
+        <div class="cover-emoji">🌿</div>
+        <div class="cover-label">Type 6</div>
+        <div class="cover-name">Douglas Fir</div>
+        <div class="cover-desc">Tall conifers at moderate elevations &amp; mixed moisture.</div>
+      </div>
+      <div class="cover-card" style="--accent:#7a9e7e">
+        <div class="cover-emoji">🏔️</div>
+        <div class="cover-label">Type 7</div>
+        <div class="cover-name">Krummholz</div>
+        <div class="cover-desc">Wind-sculpted trees surviving harsh alpine treeline.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PREDICTION FORM ────────────────────────────── -->
+  <section class="form-section" id="features">
+    <div class="section-header">
+      <h2>🔬 Predict Forest Cover Type</h2>
+      <p>Fill in all environmental measurements, then click <strong>Predict</strong>.</p>
+    </div>
+
+    <!-- Sample Buttons -->
+    <div class="sample-bar">
+      <span class="sample-label"><i data-feather="layers"></i> Load Sample:</span>
+      <button class="btn-sample" onclick="loadSample('spruce_fir')">Spruce/Fir</button>
+      <button class="btn-sample" onclick="loadSample('lodgepole_pine')">Lodgepole Pine</button>
+      <button class="btn-sample btn-clear" onclick="clearForm()">
+        <i data-feather="trash-2"></i> Clear
+      </button>
+    </div>
+
+    <div id="predictionForm">
+
+      <!-- ── BLOCK 1 : Continuous Features ── -->
+      <div class="form-block">
+        <div class="form-block-header">
+          <i data-feather="activity"></i>
+          <h3>Terrain &amp; Environmental Measurements</h3>
+        </div>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="Id">Record ID <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Id" name="Id" placeholder="e.g. 1" min="1" required />
+              <span class="input-unit"></span>
+            </div>
+            <span class="tooltip">Unique identifier for the observation record</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Elevation">Elevation <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Elevation" name="Elevation" placeholder="1859 – 3858" min="0" required />
+              <span class="input-unit">m</span>
+            </div>
+            <span class="tooltip">Elevation above sea level in metres</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Aspect">Aspect <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Aspect" name="Aspect" placeholder="0 – 360" min="0" max="360" required />
+              <span class="input-unit">°</span>
+            </div>
+            <span class="tooltip">Compass direction the slope faces (azimuth, 0–360°)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Slope">Slope <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Slope" name="Slope" placeholder="0 – 66" min="0" max="90" required />
+              <span class="input-unit">°</span>
+            </div>
+            <span class="tooltip">Steepness of the terrain in degrees</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Horizontal_Distance_To_Hydrology">Horiz. Dist. to Water <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Horizontal_Distance_To_Hydrology" placeholder="0 – 1397" min="0" required />
+              <span class="input-unit">m</span>
+            </div>
+            <span class="tooltip">Horizontal distance to the nearest stream or lake</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Vertical_Distance_To_Hydrology">Vert. Dist. to Water <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Vertical_Distance_To_Hydrology" placeholder="-173 – 601" required />
+              <span class="input-unit">m</span>
+            </div>
+            <span class="tooltip">Vertical distance to the nearest water body (negative = below)</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Horizontal_Distance_To_Roadways">Dist. to Roadways <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Horizontal_Distance_To_Roadways" placeholder="0 – 7117" min="0" required />
+              <span class="input-unit">m</span>
+            </div>
+            <span class="tooltip">Horizontal distance to the nearest road or trail</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Hillshade_9am">Hillshade 9 am <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Hillshade_9am" placeholder="0 – 254" min="0" max="255" required />
+              <span class="input-unit"></span>
+            </div>
+            <span class="tooltip">Solar illumination index at 9 am (summer solstice), 0–255</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Hillshade_Noon">Hillshade Noon <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Hillshade_Noon" placeholder="0 – 254" min="0" max="255" required />
+              <span class="input-unit"></span>
+            </div>
+            <span class="tooltip">Solar illumination index at noon (summer solstice), 0–255</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Hillshade_3pm">Hillshade 3 pm <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Hillshade_3pm" placeholder="0 – 254" min="0" max="255" required />
+              <span class="input-unit"></span>
+            </div>
+            <span class="tooltip">Solar illumination index at 3 pm (summer solstice), 0–255</span>
+          </div>
+
+          <div class="form-group">
+            <label for="Horizontal_Distance_To_Fire_Points">Dist. to Fire Points <span class="req">*</span></label>
+            <div class="input-wrap">
+              <input type="number" id="Horizontal_Distance_To_Fire_Points" placeholder="0 – 7173" min="0" required />
+              <span class="input-unit">m</span>
+            </div>
+            <span class="tooltip">Horizontal distance to the nearest wildfire ignition point</span>
+          </div>
+
+        </div><!-- /form-grid -->
+      </div><!-- /form-block -->
+
+      <!-- ── BLOCK 2 : Wilderness Area ── -->
+      <div class="form-block">
+        <div class="form-block-header">
+          <i data-feather="map"></i>
+          <h3>Wilderness Area <span class="subtext">(select one)</span></h3>
+        </div>
+        <p class="block-hint">Each area is one-hot encoded. Select the wilderness area for this observation.</p>
+        <div class="radio-grid" id="wildernessGroup">
+          <label class="radio-card">
+            <input type="radio" name="wilderness" value="1" />
+            <div class="radio-body">
+              <strong>Area 1</strong>
+              <span>Rawah</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="wilderness" value="2" />
+            <div class="radio-body">
+              <strong>Area 2</strong>
+              <span>Neota</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="wilderness" value="3" />
+            <div class="radio-body">
+              <strong>Area 3</strong>
+              <span>Comanche Peak</span>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="wilderness" value="4" />
+            <div class="radio-body">
+              <strong>Area 4</strong>
+              <span>Cache la Poudre</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ── BLOCK 3 : Soil Type ── -->
+      <div class="form-block">
+        <div class="form-block-header">
+          <i data-feather="layers"></i>
+          <h3>Soil Type <span class="subtext">(select one)</span></h3>
+        </div>
+        <p class="block-hint">Each soil type is one-hot encoded. Select the soil type present.</p>
+        <div class="soil-grid" id="soilGroup">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <!-- ── PREDICT BUTTON ── -->
+      <div class="predict-bar">
+        <button class="btn-predict" id="predictBtn" onclick="runPrediction()">
+          <span class="btn-text"><i data-feather="zap"></i> Predict Cover Type</span>
+          <span class="btn-loading hidden">
+            <span class="spinner"></span> Analysing…
+          </span>
+        </button>
+      </div>
+
+    </div><!-- /#predictionForm -->
+  </section>
+
+  <!-- ── RESULT SECTION ─────────────────────────────── -->
+  <section class="result-section hidden" id="resultSection">
+    <div class="result-card" id="resultCard">
+      <div class="result-header">
+        <div class="result-emoji" id="resultEmoji">🌲</div>
+        <div class="result-titles">
+          <div class="result-badge" id="resultBadge">Type —</div>
+          <h2 class="result-name" id="resultName">—</h2>
+        </div>
+        <div class="result-confidence" id="resultConfidence"></div>
+      </div>
+
+      <p class="result-desc" id="resultDesc"></p>
+
+      <!-- Probability bar chart -->
+      <div class="proba-section" id="probaSection">
+        <h4>Probability by Cover Type</h4>
+        <div class="proba-bars" id="probaBars"></div>
+      </div>
+
+      <button class="btn-secondary" onclick="saveToHistory()">
+        <i data-feather="save"></i> Save to History
+      </button>
+    </div>
+  </section>
+
+  <!-- ── HISTORY SECTION ────────────────────────────── -->
+  <section class="history-section" id="history">
+    <div class="section-header">
+      <h2><i data-feather="clock"></i> Prediction History</h2>
+      <button class="btn-clear-history" onclick="clearHistory()">
+        <i data-feather="trash-2"></i> Clear All
+      </button>
+    </div>
+    <div class="history-list" id="historyList">
+      <div class="history-empty">
+        <span>🌿</span>
+        <p>No predictions saved yet. Run a prediction and click <em>Save to History</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span>🌲 ForestML</span>
+        <p>Forest Cover Type Predictor — UCI Covertype Dataset</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://archive.ics.uci.edu/dataset/31/covertype" target="_blank">Dataset</a>
+        <a href="https://scikit-learn.org" target="_blank">Scikit-learn</a>
+        <a href="https://flask.palletsprojects.com" target="_blank">Flask</a>
+      </div>
+      <div class="footer-note">
+        Built for ML portfolio · Decision Tree Classifier
+      </div>
+    </div>
+  </footer>
+
+</main><!-- /main-content -->
+
+<!-- Error Toast -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
